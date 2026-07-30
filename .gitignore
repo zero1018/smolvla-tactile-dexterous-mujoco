@@ -1,0 +1,16 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.omx/
+*.egg-info/
+build/
+dist/
+MUJOCO_LOG.TXT
+datasets/
+checkpoints/
+runs/
+third_party/
+.DS_Store

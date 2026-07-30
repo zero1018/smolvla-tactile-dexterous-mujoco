@@ -1,0 +1,242 @@
+<mujoco model="rm65_gaia20_license_clean_proxy">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicit"
+          solver="Newton" iterations="80" cone="elliptic"/>
+  <size nconmax="200" njmax="1000"/>
+  <visual>
+    <headlight ambient="0.18 0.19 0.21" diffuse="0.48 0.50 0.54"
+               specular="0.08 0.08 0.08"/>
+    <global offwidth="640" offheight="640"/>
+    <quality shadowsize="2048"/>
+    <map znear="0.01" zfar="8"/>
+  </visual>
+  <statistic center="0.55 0 0.4" extent="1.2"/>
+
+  <default>
+    <joint damping="1.2" armature="0.015" frictionloss="0.05"/>
+    <geom condim="4" friction="1.0 0.02 0.001" solref="0.015 1"/>
+    <position kp="80" kv="8"/>
+    <default class="arm">
+      <joint damping="5.0" armature="0.05"/>
+      <geom type="capsule" size="0.035" rgba="0.58 0.65 0.73 1"
+            contype="4" conaffinity="0"/>
+      <position kp="220" kv="30"/>
+    </default>
+    <default class="finger">
+      <joint axis="0 1 0" range="0 1.45" damping="0.12" armature="0.002"/>
+      <geom type="capsule" size="0.011" rgba="0.76 0.82 0.88 1"
+            contype="2" conaffinity="1"/>
+      <position kp="6" kv="0.6"/>
+    </default>
+    <default class="tip">
+      <geom rgba="0.92 0.68 0.18 1" friction="1.25 0.03 0.002"/>
+      <site type="sphere" size="0.014" rgba="1 0.25 0.15 0.35"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient"
+             rgb1="0.72 0.80 0.92" rgb2="0.16 0.22 0.32"
+             width="512" height="3072"/>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.16 0.22 0.28"
+             rgb2="0.32 0.42 0.52" width="512" height="512"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="10 10" reflectance="0.10"/>
+    <material name="table_mat" rgba="0.38 0.40 0.38 1"/>
+    <material name="object_mat" rgba="0.88 0.07 0.04 1" specular="0.22" shininess="0.35"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="0.15 -0.65 1.75" dir="0.2 0.25 -1"
+           ambient="0.08 0.09 0.10" diffuse="0.76 0.74 0.70" specular="0.18 0.18 0.18"/>
+    <light name="fill_light" pos="1.15 0.65 1.35" dir="-0.45 -0.2 -1"
+           ambient="0.05 0.06 0.08" diffuse="0.36 0.42 0.52" specular="0.08 0.10 0.13"/>
+    <light name="rim_light" pos="-0.55 0.45 1.15" dir="0.4 -0.15 -0.8"
+           ambient="0.02 0.02 0.03" diffuse="0.26 0.28 0.32"/>
+    <camera name="overhead" pos="0.75 -0.85 1.05" xyaxes="1 0.35 0 -0.22 0.63 0.75" fovy="58"/>
+    <geom name="floor" type="plane" size="3 3 0.05" material="floor_mat"/>
+    <body name="table" pos="0.45 0 0.30">
+      <geom name="table_top" type="box" size="0.62 0.42 0.04" material="table_mat"
+            friction="1.1 0.02 0.001"/>
+      <geom type="box" pos="-0.52 -0.33 -0.20" size="0.04 0.04 0.20" material="table_mat"/>
+      <geom type="box" pos="-0.52 0.33 -0.20" size="0.04 0.04 0.20" material="table_mat"/>
+      <geom type="box" pos="0.52 -0.33 -0.20" size="0.04 0.04 0.20" material="table_mat"/>
+      <geom type="box" pos="0.52 0.33 -0.20" size="0.04 0.04 0.20" material="table_mat"/>
+    </body>
+
+    <body name="target_object" pos="0.64 0 0.375">
+      <joint name="object_free" type="free" damping="0.35"/>
+      <geom name="object_geom" type="sphere" size="0.035" mass="0.12" material="object_mat"
+            friction="1.0 0.03 0.002"/>
+      <site name="object_center" size="0.006" rgba="1 1 1 0.5"/>
+    </body>
+
+    <body name="robot_base" pos="0 0 0.41">
+      <geom name="robot_base_geom" type="cylinder" size="0.095 0.07"
+            rgba="0.13 0.15 0.18 1"/>
+      <body name="arm_link0">
+        <joint name="arm_j0" type="hinge" axis="0 0 1" range="-3.0 3.0" class="arm"/>
+        <geom fromto="0 0 0.04 0 0 0.20" class="arm" size="0.055"/>
+        <body name="arm_link1" pos="0 0 0.20">
+          <joint name="arm_j1" type="hinge" axis="0 1 0" range="-2.2 2.2" class="arm"/>
+          <geom fromto="0 0 0 0.26 0 0" class="arm" size="0.045"/>
+          <body name="arm_link2" pos="0.26 0 0">
+            <joint name="arm_j2" type="hinge" axis="0 1 0" range="-2.7 2.7" class="arm"/>
+            <geom fromto="0 0 0 0.23 0 0" class="arm" size="0.04"/>
+            <body name="arm_link3" pos="0.23 0 0">
+              <joint name="arm_j3" type="hinge" axis="1 0 0" range="-2.8 2.8" class="arm"/>
+              <geom fromto="0 0 0 0.12 0 0" class="arm" size="0.035"/>
+              <body name="arm_link4" pos="0.12 0 0">
+                <joint name="arm_j4" type="hinge" axis="0 1 0" range="-2.5 2.5" class="arm"/>
+                <geom fromto="0 0 0 0.09 0 0" class="arm" size="0.032"/>
+                <body name="arm_link5" pos="0.09 0 0">
+                  <joint name="arm_j5" type="hinge" axis="1 0 0" range="-3.0 3.0" class="arm"/>
+                  <geom fromto="0 0 0 0.07 0 0" class="arm" size="0.03"/>
+                  <body name="palm" pos="0.07 0 0">
+                    <joint name="arm_j6" type="hinge" axis="0 0 1" range="-3.0 3.0" class="arm"/>
+                    <geom name="palm_geom" type="box" size="0.045 0.066 0.022"
+                          rgba="0.58 0.65 0.73 1" mass="0.18"
+                          contype="2" conaffinity="1"/>
+                    <site name="palm_site" size="0.008" rgba="0 1 0 0.5"/>
+                    <camera name="wrist" pos="0 -0.12 0.12"
+                            xyaxes="0.955 -0.297 0 0.235 0.754 0.607"
+                            fovy="70"/>
+
+                    <body name="thumb0" pos="0.018 -0.064 -0.004" euler="0.25 0.2 -0.65">
+                      <joint name="thumb_j0" axis="0 0 1" range="-0.5 0.9" class="finger"/>
+                      <geom fromto="0 0 0 0.032 0 0" class="finger"/>
+                      <body name="thumb1" pos="0.032 0 0">
+                        <joint name="thumb_j1" class="finger"/>
+                        <geom fromto="0 0 0 0.03 0 0" class="finger"/>
+                        <body name="thumb2" pos="0.03 0 0">
+                          <joint name="thumb_j2" class="finger"/>
+                          <geom fromto="0 0 0 0.026 0 0" class="finger"/>
+                          <body name="thumb3" pos="0.026 0 0">
+                            <joint name="thumb_j3" class="finger"/>
+                            <geom name="thumb_tip_geom" fromto="0 0 0 0.024 0 0"
+                                  class="finger" rgba="0.92 0.68 0.18 1"
+                                  friction="1.25 0.03 0.002"/>
+                            <site name="thumb_touch_site" pos="0.024 0 0" class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+
+                    <body name="index0" pos="0.038 -0.040 0">
+                      <joint name="index_j0" axis="0 0 1" range="-0.35 0.35" class="finger"/>
+                      <geom fromto="0 0 0 0.04 0 0" class="finger"/>
+                      <body name="index1" pos="0.04 0 0">
+                        <joint name="index_j1" axis="0 0 1" class="finger"/>
+                        <geom fromto="0 0 0 0.034 0 0" class="finger"/>
+                        <body name="index2" pos="0.034 0 0">
+                          <joint name="index_j2" axis="0 0 1" class="finger"/>
+                          <geom fromto="0 0 0 0.027 0 0" class="finger"/>
+                          <body name="index3" pos="0.027 0 0">
+                            <joint name="index_j3" axis="0 0 1" class="finger"/>
+                            <geom name="index_tip_geom" fromto="0 0 0 0.024 0 0" class="finger"/>
+                            <site name="index_touch_site" pos="0.024 0 0" class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+
+                    <body name="middle0" pos="0.043 -0.014 0">
+                      <joint name="middle_j0" axis="0 0 1" range="-0.30 0.30" class="finger"/>
+                      <geom fromto="0 0 0 0.044 0 0" class="finger"/>
+                      <body name="middle1" pos="0.044 0 0">
+                        <joint name="middle_j1" axis="0 0 1" class="finger"/>
+                        <geom fromto="0 0 0 0.036 0 0" class="finger"/>
+                        <body name="middle2" pos="0.036 0 0">
+                          <joint name="middle_j2" axis="0 0 1" class="finger"/>
+                          <geom fromto="0 0 0 0.029 0 0" class="finger"/>
+                          <body name="middle3" pos="0.029 0 0">
+                            <joint name="middle_j3" axis="0 0 1" class="finger"/>
+                            <geom name="middle_tip_geom" fromto="0 0 0 0.025 0 0" class="finger"/>
+                            <site name="middle_touch_site" pos="0.025 0 0" class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+
+                    <body name="ring0" pos="0.041 0.014 0">
+                      <joint name="ring_j0" axis="0 0 1" range="-0.30 0.30" class="finger"/>
+                      <geom fromto="0 0 0 0.041 0 0" class="finger"/>
+                      <body name="ring1" pos="0.041 0 0">
+                        <joint name="ring_j1" axis="0 0 -1" class="finger"/>
+                        <geom fromto="0 0 0 0.034 0 0" class="finger"/>
+                        <body name="ring2" pos="0.034 0 0">
+                          <joint name="ring_j2" axis="0 0 -1" class="finger"/>
+                          <geom fromto="0 0 0 0.027 0 0" class="finger"/>
+                          <body name="ring3" pos="0.027 0 0">
+                            <joint name="ring_j3" axis="0 0 -1" class="finger"/>
+                            <geom name="ring_tip_geom" fromto="0 0 0 0.023 0 0" class="finger"/>
+                            <site name="ring_touch_site" pos="0.023 0 0" class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+
+                    <body name="little0" pos="0.036 0.041 0">
+                      <joint name="little_j0" axis="0 0 1" range="-0.40 0.40" class="finger"/>
+                      <geom fromto="0 0 0 0.036 0 0" class="finger"/>
+                      <body name="little1" pos="0.036 0 0">
+                        <joint name="little_j1" axis="0 0 -1" class="finger"/>
+                        <geom fromto="0 0 0 0.031 0 0" class="finger"/>
+                        <body name="little2" pos="0.031 0 0">
+                          <joint name="little_j2" axis="0 0 -1" class="finger"/>
+                          <geom fromto="0 0 0 0.025 0 0" class="finger"/>
+                          <body name="little3" pos="0.025 0 0">
+                            <joint name="little_j3" axis="0 0 -1" class="finger"/>
+                            <geom name="little_tip_geom" fromto="0 0 0 0.022 0 0" class="finger"/>
+                            <site name="little_touch_site" pos="0.022 0 0" class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="arm_a0" joint="arm_j0" ctrlrange="-3.0 3.0" class="arm"/>
+    <position name="arm_a1" joint="arm_j1" ctrlrange="-2.2 2.2" class="arm"/>
+    <position name="arm_a2" joint="arm_j2" ctrlrange="-2.7 2.7" class="arm"/>
+    <position name="arm_a3" joint="arm_j3" ctrlrange="-2.8 2.8" class="arm"/>
+    <position name="arm_a4" joint="arm_j4" ctrlrange="-2.5 2.5" class="arm"/>
+    <position name="arm_a5" joint="arm_j5" ctrlrange="-3.0 3.0" class="arm"/>
+    <position name="arm_a6" joint="arm_j6" ctrlrange="-3.0 3.0" class="arm"/>
+    <position name="thumb_a0" joint="thumb_j0" ctrlrange="-0.5 0.9" class="finger"/>
+    <position name="thumb_a1" joint="thumb_j1" ctrlrange="0 1.45" class="finger"/>
+    <position name="thumb_a2" joint="thumb_j2" ctrlrange="0 1.45" class="finger"/>
+    <position name="thumb_a3" joint="thumb_j3" ctrlrange="0 1.45" class="finger"/>
+    <position name="index_a0" joint="index_j0" ctrlrange="-0.35 0.35" class="finger"/>
+    <position name="index_a1" joint="index_j1" ctrlrange="0 1.45" class="finger"/>
+    <position name="index_a2" joint="index_j2" ctrlrange="0 1.45" class="finger"/>
+    <position name="index_a3" joint="index_j3" ctrlrange="0 1.45" class="finger"/>
+    <position name="middle_a0" joint="middle_j0" ctrlrange="-0.30 0.30" class="finger"/>
+    <position name="middle_a1" joint="middle_j1" ctrlrange="0 1.45" class="finger"/>
+    <position name="middle_a2" joint="middle_j2" ctrlrange="0 1.45" class="finger"/>
+    <position name="middle_a3" joint="middle_j3" ctrlrange="0 1.45" class="finger"/>
+    <position name="ring_a0" joint="ring_j0" ctrlrange="-0.30 0.30" class="finger"/>
+    <position name="ring_a1" joint="ring_j1" ctrlrange="0 1.45" class="finger"/>
+    <position name="ring_a2" joint="ring_j2" ctrlrange="0 1.45" class="finger"/>
+    <position name="ring_a3" joint="ring_j3" ctrlrange="0 1.45" class="finger"/>
+    <position name="little_a0" joint="little_j0" ctrlrange="-0.40 0.40" class="finger"/>
+    <position name="little_a1" joint="little_j1" ctrlrange="0 1.45" class="finger"/>
+    <position name="little_a2" joint="little_j2" ctrlrange="0 1.45" class="finger"/>
+    <position name="little_a3" joint="little_j3" ctrlrange="0 1.45" class="finger"/>
+  </actuator>
+
+  <sensor>
+    <touch name="tactile_thumb" site="thumb_touch_site"/>
+    <touch name="tactile_index" site="index_touch_site"/>
+    <touch name="tactile_middle" site="middle_touch_site"/>
+    <touch name="tactile_ring" site="ring_touch_site"/>
+    <touch name="tactile_little" site="little_touch_site"/>
+  </sensor>
+</mujoco>

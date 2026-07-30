@@ -1,0 +1,21 @@
+model:
+  path: lerobot/smolvla_base
+  device: cuda
+  max_state_dim: 32
+  max_action_dim: 32
+  chunk_size: 50
+  n_action_steps: 10
+  freeze_vision_encoder: true
+  train_expert_only: true
+
+training:
+  steps: 20000
+  batch_size: 32
+  num_workers: 8
+  save_freq: 2000
+  log_freq: 50
+  seed: 42
+  mixed_precision: bf16
+
+dataset:
+  repo_id: local/dexvla_visual_tactile_pick

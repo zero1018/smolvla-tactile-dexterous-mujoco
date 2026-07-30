@@ -1,0 +1,12 @@
+asset: RealMan RM65-B
+source_repository: https://github.com/RealManRobot/rm_models
+pinned_commit: bdb12ca3db532cb677ae33fa94795ac9c1b01f98
+upstream_path: RM65/urdf/RM65-B
+license: Apache-2.0
+copyright: Copyright 2024 realman-robotics
+integrated:
+  - official visual STL meshes
+  - official six-joint origins, axes, limits, masses, and diagonal inertia
+approximated:
+  - collision primitives
+  - actuator gains, damping, armature, and friction

@@ -1,0 +1,535 @@
+<mujoco model="rm65_b_gaiahand20_right_official_kinematics">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicit"
+          solver="Newton" iterations="80" cone="elliptic"/>
+  <size nconmax="240" njmax="1200"/>
+  <visual>
+    <headlight ambient="0.28 0.29 0.31" diffuse="0.55 0.57 0.61"
+               specular="0.09 0.09 0.09"/>
+    <global offwidth="640" offheight="640"/>
+    <quality shadowsize="2048"/>
+    <map znear="0.01" zfar="8"/>
+  </visual>
+  <statistic center="0.40 0 0.55" extent="1.15"/>
+
+  <default>
+    <joint damping="1.2" armature="0.015" frictionloss="0.04"/>
+    <geom condim="4" friction="1.0 0.02 0.001" solref="0.015 1"/>
+    <position kp="80" kv="8"/>
+    <default class="arm_joint">
+      <joint axis="0 0 1" damping="4.0" armature="0.04"/>
+      <position kp="260" kv="34"/>
+    </default>
+    <default class="arm_visual">
+      <geom type="mesh" material="rm_white" contype="0" conaffinity="0"
+            group="2" mass="0"/>
+    </default>
+    <default class="arm_collision">
+      <geom type="capsule" size="0.038" rgba="0.1 0.1 0.1 0"
+            contype="4" conaffinity="0" group="3" mass="0"/>
+    </default>
+    <default class="finger">
+      <joint axis="0 1 0" range="0 1.45" damping="0.16" armature="0.002"/>
+      <geom type="capsule" size="0.011" rgba="0.78 0.84 0.91 1"
+            contype="2" conaffinity="1"/>
+      <position kp="8" kv="0.8"/>
+    </default>
+    <default class="passive_finger">
+      <joint axis="0 1 0" range="0 1.20" damping="0.10" armature="0.001"/>
+    </default>
+    <default class="tip">
+      <geom rgba="0.94 0.69 0.16 1" friction="1.30 0.03 0.002"/>
+      <site type="sphere" size="0.014" rgba="1 0.25 0.15 0.35"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient"
+             rgb1="0.80 0.87 0.96" rgb2="0.22 0.31 0.43"
+             width="512" height="3072"/>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.18 0.25 0.32"
+             rgb2="0.38 0.50 0.62" width="512" height="512"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="10 10"
+              reflectance="0.08"/>
+    <material name="table_mat" rgba="0.55 0.57 0.54 1"/>
+    <material name="object_mat" rgba="0.91 0.08 0.04 1"
+              specular="0.22" shininess="0.35"/>
+    <material name="rm_white" rgba="0.83 0.87 0.91 1"
+              specular="0.20" shininess="0.32"/>
+    <mesh name="rm_base_mesh"
+          file="../vendor/realman_rm65_b/meshes/base_link.STL"/>
+    <mesh name="rm_link1_mesh"
+          file="../vendor/realman_rm65_b/meshes/link_1.STL"/>
+    <mesh name="rm_link2_mesh"
+          file="../vendor/realman_rm65_b/meshes/link_2.STL"/>
+    <mesh name="rm_link3_mesh"
+          file="../vendor/realman_rm65_b/meshes/link_3.STL"/>
+    <mesh name="rm_link4_mesh"
+          file="../vendor/realman_rm65_b/meshes/link_4.STL"/>
+    <mesh name="rm_link5_mesh"
+          file="../vendor/realman_rm65_b/meshes/link_5.STL"/>
+    <mesh name="rm_link6_mesh"
+          file="../vendor/realman_rm65_b/meshes/link_6.STL"/>
+    <mesh name="gaia_base_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_base_link.STL"/>
+    <mesh name="gaia_thumb1_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_thumb_link_1.STL"/>
+    <mesh name="gaia_thumb2_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_thumb_link_2.STL"/>
+    <mesh name="gaia_thumb3_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_thumb_link_3.STL"/>
+    <mesh name="gaia_thumb4_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_thumb_link_4.STL"/>
+    <mesh name="gaia_index1_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_index_link_1.STL"/>
+    <mesh name="gaia_index2_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_index_link_2.STL"/>
+    <mesh name="gaia_index3_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_index_link_3.STL"/>
+    <mesh name="gaia_index4_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_index_link_4.STL"/>
+    <mesh name="gaia_middle1_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_middle_link_1.STL"/>
+    <mesh name="gaia_middle2_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_middle_link_2.STL"/>
+    <mesh name="gaia_middle3_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_middle_link_3.STL"/>
+    <mesh name="gaia_middle4_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_middle_link_4.STL"/>
+    <mesh name="gaia_ring1_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_ring_link_1.STL"/>
+    <mesh name="gaia_ring2_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_ring_link_2.STL"/>
+    <mesh name="gaia_ring3_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_ring_link_3.STL"/>
+    <mesh name="gaia_ring4_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_ring_link_4.STL"/>
+    <mesh name="gaia_little1_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_little_link_1.STL"/>
+    <mesh name="gaia_little2_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_little_link_2.STL"/>
+    <mesh name="gaia_little3_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_little_link_3.STL"/>
+    <mesh name="gaia_little4_mesh"
+          file="../vendor/stellarobot_gaiahand20_right/meshes/right_little_link_4.STL"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="0.05 -0.70 1.85" dir="0.20 0.25 -1"
+           ambient="0.12 0.13 0.15" diffuse="0.86 0.84 0.80"
+           specular="0.18 0.18 0.18"/>
+    <light name="fill_light" pos="1.20 0.70 1.45" dir="-0.50 -0.20 -1"
+           ambient="0.08 0.09 0.11" diffuse="0.48 0.54 0.64"
+           specular="0.08 0.10 0.13"/>
+    <light name="rim_light" pos="-0.65 0.45 1.30" dir="0.45 -0.15 -0.85"
+           ambient="0.04 0.04 0.05" diffuse="0.32 0.34 0.38"/>
+    <camera name="overhead" pos="0.74 -0.88 1.12"
+            xyaxes="1 0.35 0 -0.24 0.68 0.70" fovy="56"/>
+    <geom name="floor" type="plane" size="3 3 0.05" material="floor_mat"/>
+
+    <body name="table" pos="0.45 0 0.30">
+      <geom name="table_top" type="box" size="0.66 0.45 0.04"
+            material="table_mat" friction="1.1 0.02 0.001"/>
+      <geom type="box" pos="-0.56 -0.36 -0.20" size="0.04 0.04 0.20"
+            material="table_mat"/>
+      <geom type="box" pos="-0.56 0.36 -0.20" size="0.04 0.04 0.20"
+            material="table_mat"/>
+      <geom type="box" pos="0.56 -0.36 -0.20" size="0.04 0.04 0.20"
+            material="table_mat"/>
+      <geom type="box" pos="0.56 0.36 -0.20" size="0.04 0.04 0.20"
+            material="table_mat"/>
+    </body>
+
+    <body name="target_object" pos="0.49 0 0.375">
+      <joint name="object_free" type="free" damping="0.35"/>
+      <geom name="object_geom" type="sphere" size="0.035" mass="0.12"
+            material="object_mat" friction="1.0 0.03 0.002"/>
+      <site name="object_center" size="0.006" rgba="1 1 1 0.5"/>
+    </body>
+
+    <!-- RM65-B transforms, limits, masses and visual meshes follow the official
+         Apache-2.0 URDF at RealManRobot/rm_models. Collision geometry is a
+         conservative local proxy and is intentionally disabled for arm self-contact. -->
+    <body name="robot_base" pos="-0.08 0 0.34">
+      <inertial pos="-0.00049987 -0.000052709 0.060019" mass="1.862"
+                diaginertia="0.0017232 0.0017051 0.00090158"/>
+      <geom name="rm_base_visual" mesh="rm_base_mesh" class="arm_visual"/>
+      <geom name="robot_base_geom" type="cylinder" pos="0 0 0.06925"
+            size="0.060 0.06925" rgba="0.15 0.17 0.20 0"
+            contype="4" conaffinity="0" mass="0"/>
+
+      <body name="rm_link1" pos="0 0 0.2405">
+        <joint name="arm_j1" class="arm_joint" range="-3.106 3.106"/>
+        <inertial pos="0.000941 0.007803 -0.10744" mass="1.51"
+                  diaginertia="0.002662223 0.002331685 0.001663712"/>
+        <geom mesh="rm_link1_mesh" class="arm_visual"/>
+        <geom class="arm_collision" fromto="0 0 -0.10 0 0 0.035"
+              size="0.041"/>
+
+        <body name="rm_link2" euler="1.5708 -1.5708 0">
+          <joint name="arm_j2" class="arm_joint" range="-2.2689 2.2689"/>
+          <inertial pos="0.183722 0.000103 -0.001665" mass="1.653"
+                    diaginertia="0.001706953 0.014713776 0.014239805"/>
+          <geom mesh="rm_link2_mesh" class="arm_visual"/>
+          <geom class="arm_collision" fromto="0 0 0 0.256 0 0"
+                size="0.041"/>
+
+          <body name="rm_link3" pos="0.256 0 0" euler="0 0 1.5708">
+            <joint name="arm_j3" class="arm_joint" range="-2.356 2.356"/>
+            <inertial pos="0.000029 -0.090105 0.004039" mass="0.726"
+                      diaginertia="0.001350874 0.000360021 0.001331598"/>
+            <geom mesh="rm_link3_mesh" class="arm_visual"/>
+            <geom class="arm_collision" fromto="0 0 0 0 -0.21 0"
+                  size="0.034"/>
+
+            <body name="rm_link4" pos="0 -0.21 0" euler="1.5708 0 0">
+              <joint name="arm_j4" class="arm_joint" range="-3.106 3.106"/>
+              <inertial pos="0.000007 -0.009486 -0.008041" mass="0.671"
+                        diaginertia="0.000690221 0.000552834 0.000425835"/>
+              <geom mesh="rm_link4_mesh" class="arm_visual"/>
+              <geom class="arm_collision" fromto="0 0 0 0 0 -0.07"
+                    size="0.029"/>
+
+              <body name="rm_link5" euler="-1.5708 0 0">
+                <joint name="arm_j5" class="arm_joint" range="-2.234 2.234"/>
+                <inertial pos="0.000032 -0.083769 0.002326" mass="0.647"
+                          diaginertia="0.000834052 0.000281767 0.000821714"/>
+                <geom mesh="rm_link5_mesh" class="arm_visual"/>
+                <geom class="arm_collision" fromto="0 0 0 0 -0.144 0"
+                      size="0.029"/>
+
+                <body name="rm_link6" pos="0 -0.144 0" euler="1.5708 0 0">
+                  <joint name="arm_j6" class="arm_joint" range="-6.28 6.28"/>
+                  <inertial pos="-0.000569 0.00029 -0.010569" mass="0.104"
+                            diaginertia="0.00003043 0.00003604 0.0000552"/>
+                  <geom mesh="rm_link6_mesh" class="arm_visual"/>
+                  <geom type="cylinder" pos="0 0 -0.0145" size="0.030 0.0145"
+                        rgba="0.1 0.1 0.1 0" contype="4" conaffinity="0" mass="0"/>
+
+                  <!-- Official right Gaia Hand 20 mesh and kinematic frames.
+                       The Gaia base frame is mounted directly and co-planarly on
+                       the RM65 J6 output frame; physical adapter CAD is not
+                       available. The four non-thumb distal joints follow the
+                       official URDF mimic tags. -->
+                  <body name="right_base_link">
+                    <geom name="gaia_base_visual" type="mesh" mesh="gaia_base_mesh"
+                          rgba="0.79 0.82 0.93 1" contype="0" conaffinity="0"
+                          group="2" mass="0"/>
+                    <geom name="palm_geom" type="box" pos="-0.01 0 0.085"
+                          size="0.042 0.055 0.080" rgba="0.15 0.15 0.15 0"
+                          contype="2" conaffinity="1" mass="0.25552"/>
+                    <site name="palm_site" pos="-0.005 0 0.115" size="0.008"
+                          rgba="0 1 0 0.5"/>
+                    <camera name="wrist" pos="0 -0.120 0.060"
+                            xyaxes="0.481 0.877 0 -0.057 0.031 0.998"
+                            fovy="72"/>
+
+                    <body name="right_thumb_link_1"
+                          pos="-0.012868 0.032392 0.068452"
+                          euler="-1.5708 -1.5705 -1.5708">
+                      <joint name="right_thumb_joint_1" axis="0 0 1"
+                             range="-0.6981 0.6981" class="finger"/>
+                      <geom type="mesh" mesh="gaia_thumb1_mesh" rgba="1 1 1 1"
+                            contype="0" conaffinity="0" group="2" mass="0"/>
+                      <geom fromto="0 0 0 0 0 0.02355" class="finger"
+                            size="0.010"/>
+                      <body name="right_thumb_link_2" pos="0 0 0.02355"
+                            euler="0 -1.5708 0">
+                        <joint name="right_thumb_joint_2" axis="0 0 -1"
+                               range="-1.0472 1.5708" class="finger"/>
+                        <geom type="mesh" mesh="gaia_thumb2_mesh"
+                              rgba="0.79 0.82 0.93 1" contype="0"
+                              conaffinity="0" group="2" mass="0"/>
+                        <geom fromto="0 0 0 0.02 0 0" class="finger"
+                              size="0.009"/>
+                        <body name="right_thumb_link_3" pos="0.02 0 0"
+                              euler="-1.5708 0 0">
+                          <joint name="right_thumb_joint_3" axis="0 0 1"
+                                 range="0 1.5708" class="finger"/>
+                          <geom type="mesh" mesh="gaia_thumb3_mesh"
+                                rgba="0.79 0.82 0.93 1" contype="0"
+                                conaffinity="0" group="2" mass="0"/>
+                          <geom fromto="0 0 0 0.0465 0 0" class="finger"
+                                size="0.011"/>
+                          <body name="right_thumb_link_4" pos="0.0465 0 0">
+                            <joint name="right_thumb_joint_4" axis="0 0 1"
+                                   range="0 1.5708" class="finger"/>
+                            <geom type="mesh" mesh="gaia_thumb4_mesh"
+                                  rgba="0.73 0.55 0.15 1" contype="0"
+                                  conaffinity="0" group="2" mass="0"/>
+                            <geom name="thumb_tip_geom"
+                                  fromto="0 0 0 0.030 0 0" class="finger"
+                                  size="0.011" rgba="0.94 0.69 0.16 1"/>
+                            <site name="thumb_touch_site" pos="0.028 0 0"
+                                  class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+
+                    <body name="right_index_link_1"
+                          pos="-0.0016678 0.035869 0.1306"
+                          euler="-1.5708 -1.5705 -1.5708">
+                      <joint name="right_index_joint_1" axis="0 0 1"
+                             range="-0.6981 0.3491" class="finger"/>
+                      <geom type="mesh" mesh="gaia_index1_mesh" rgba="1 1 1 1"
+                            contype="0" conaffinity="0" group="2" mass="0"/>
+                      <geom fromto="0 0 0 0.014 0 0" class="finger"
+                            size="0.010"/>
+                      <body name="right_index_link_2" pos="0.014 0 0"
+                            euler="1.5708 0 0">
+                        <joint name="right_index_joint_2" axis="0 0 1"
+                               range="0 1.5708" class="finger"/>
+                        <geom type="mesh" mesh="gaia_index2_mesh"
+                              rgba="0.79 0.82 0.93 1" contype="0"
+                              conaffinity="0" group="2" mass="0"/>
+                        <geom fromto="0 0 0 0.0489 0.00312 0" class="finger"
+                              size="0.011"/>
+                        <body name="right_index_link_3" pos="0.0489 0.00312 0">
+                          <joint name="right_index_joint_3" axis="0 0 1"
+                                 range="0 1.5708" class="finger"/>
+                          <geom type="mesh" mesh="gaia_index3_mesh"
+                                rgba="0.79 0.82 0.93 1" contype="0"
+                                conaffinity="0" group="2" mass="0"/>
+                          <geom fromto="0 0 0 0.03 0 0" class="finger"
+                                size="0.010"/>
+                          <body name="right_index_link_4" pos="0.03 0 0">
+                            <joint name="right_index_joint_4" axis="0 0 1"
+                                   range="0 1.5708" class="passive_finger"/>
+                            <geom type="mesh" mesh="gaia_index4_mesh"
+                                  rgba="0.73 0.55 0.15 1" contype="0"
+                                  conaffinity="0" group="2" mass="0"/>
+                            <geom name="index_tip_geom"
+                                  fromto="0 0 0 0.026 0 0" class="finger"
+                                  size="0.010" rgba="0.94 0.69 0.16 1"/>
+                            <site name="index_touch_site" pos="0.024 0 0"
+                                  class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+
+                    <body name="right_middle_link_1"
+                          pos="-0.0016678 0.011319 0.13459"
+                          euler="-1.5708 -1.5705 -1.5708">
+                      <joint name="right_middle_joint_1" axis="0 0 1"
+                             range="-0.5236 0.5236" class="finger"/>
+                      <geom type="mesh" mesh="gaia_middle1_mesh" rgba="1 1 1 1"
+                            contype="0" conaffinity="0" group="2" mass="0"/>
+                      <geom fromto="0 0 0 0.014 -0.000029 0" class="finger"
+                            size="0.010"/>
+                      <body name="right_middle_link_2"
+                            pos="0.014 -0.000029024 0"
+                            euler="1.5708 0 -0.0020732">
+                        <joint name="right_middle_joint_2" axis="0 0 1"
+                               range="0 1.5708" class="finger"/>
+                        <geom type="mesh" mesh="gaia_middle2_mesh"
+                              rgba="0.79 0.82 0.93 1" contype="0"
+                              conaffinity="0" group="2" mass="0"/>
+                        <geom fromto="0 0 0 0.0489 0.00312 0" class="finger"
+                              size="0.011"/>
+                        <body name="right_middle_link_3" pos="0.0489 0.00312 0">
+                          <joint name="right_middle_joint_3" axis="0 0 1"
+                                 range="0 1.5708" class="finger"/>
+                          <geom type="mesh" mesh="gaia_middle3_mesh"
+                                rgba="0.79 0.82 0.93 1" contype="0"
+                                conaffinity="0" group="2" mass="0"/>
+                          <geom fromto="0 0 0 0.03 0 0" class="finger"
+                                size="0.010"/>
+                          <body name="right_middle_link_4" pos="0.03 0 0">
+                            <joint name="right_middle_joint_4" axis="0 0 1"
+                                   range="0 1.5708" class="passive_finger"/>
+                            <geom type="mesh" mesh="gaia_middle4_mesh"
+                                  rgba="0.73 0.55 0.15 1" contype="0"
+                                  conaffinity="0" group="2" mass="0"/>
+                            <geom name="middle_tip_geom"
+                                  fromto="0 0 0 0.026 0 0" class="finger"
+                                  size="0.010" rgba="0.94 0.69 0.16 1"/>
+                            <site name="middle_touch_site" pos="0.024 0 0"
+                                  class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+
+                    <body name="right_ring_link_1"
+                          pos="-0.0016678 -0.013175 0.12959"
+                          euler="-1.5708 -1.5705 -1.5708">
+                      <joint name="right_ring_joint_1" axis="0 0 1"
+                             range="-0.3491 0.6109" class="finger"/>
+                      <geom type="mesh" mesh="gaia_ring1_mesh" rgba="1 1 1 1"
+                            contype="0" conaffinity="0" group="2" mass="0"/>
+                      <geom fromto="0 0 0 0.014 0 0" class="finger"
+                            size="0.010"/>
+                      <body name="right_ring_link_2" pos="0.014 0 0"
+                            euler="1.5708 0 0">
+                        <joint name="right_ring_joint_2" axis="0 0 1"
+                               range="0 1.5708" class="finger"/>
+                        <geom type="mesh" mesh="gaia_ring2_mesh"
+                              rgba="0.79 0.82 0.93 1" contype="0"
+                              conaffinity="0" group="2" mass="0"/>
+                        <geom fromto="0 0 0 0.0489 0.00312 0" class="finger"
+                              size="0.011"/>
+                        <body name="right_ring_link_3" pos="0.0489 0.00312 0">
+                          <joint name="right_ring_joint_3" axis="0 0 1"
+                                 range="0 1.5708" class="finger"/>
+                          <geom type="mesh" mesh="gaia_ring3_mesh"
+                                rgba="0.79 0.82 0.93 1" contype="0"
+                                conaffinity="0" group="2" mass="0"/>
+                          <geom fromto="0 0 0 0.03 0 0" class="finger"
+                                size="0.010"/>
+                          <body name="right_ring_link_4" pos="0.03 0 0">
+                            <joint name="right_ring_joint_4" axis="0 0 1"
+                                   range="0 1.5708" class="passive_finger"/>
+                            <geom type="mesh" mesh="gaia_ring4_mesh"
+                                  rgba="0.73 0.55 0.15 1" contype="0"
+                                  conaffinity="0" group="2" mass="0"/>
+                            <geom name="ring_tip_geom"
+                                  fromto="0 0 0 0.026 0 0" class="finger"
+                                  size="0.010" rgba="0.94 0.69 0.16 1"/>
+                            <site name="ring_touch_site" pos="0.024 0 0"
+                                  class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+
+                    <body name="right_little_link_1"
+                          pos="-0.0016678 -0.037584 0.12258"
+                          euler="-1.5708 -1.5705 -1.5708">
+                      <joint name="right_little_joint_1" axis="0 0 1"
+                             range="0 0.6981" class="finger"/>
+                      <geom type="mesh" mesh="gaia_little1_mesh" rgba="1 1 1 1"
+                            contype="0" conaffinity="0" group="2" mass="0"/>
+                      <geom fromto="0 0 0 0.014 -0.000029 0" class="finger"
+                            size="0.010"/>
+                      <body name="right_little_link_2"
+                            pos="0.014 -0.000029024 0"
+                            euler="1.5708 0 -0.0020732">
+                        <joint name="right_little_joint_2" axis="0 0 1"
+                               range="0 1.5708" class="finger"/>
+                        <geom type="mesh" mesh="gaia_little2_mesh"
+                              rgba="0.79 0.82 0.93 1" contype="0"
+                              conaffinity="0" group="2" mass="0"/>
+                        <geom fromto="0 0 0 0.0489 0.00312 0" class="finger"
+                              size="0.011"/>
+                        <body name="right_little_link_3" pos="0.0489 0.00312 0">
+                          <joint name="right_little_joint_3" axis="0 0 1"
+                                 range="0 1.5708" class="finger"/>
+                          <geom type="mesh" mesh="gaia_little3_mesh"
+                                rgba="0.79 0.82 0.93 1" contype="0"
+                                conaffinity="0" group="2" mass="0"/>
+                          <geom fromto="0 0 0 0.03 0 0" class="finger"
+                                size="0.010"/>
+                          <body name="right_little_link_4" pos="0.03 0 0">
+                            <joint name="right_little_joint_4" axis="0 0 1"
+                                   range="0 1.5708" class="passive_finger"/>
+                            <geom type="mesh" mesh="gaia_little4_mesh"
+                                  rgba="0.73 0.55 0.15 1" contype="0"
+                                  conaffinity="0" group="2" mass="0"/>
+                            <geom name="little_tip_geom"
+                                  fromto="0 0 0 0.026 0 0" class="finger"
+                                  size="0.010" rgba="0.94 0.69 0.16 1"/>
+                            <site name="little_touch_site" pos="0.024 0 0"
+                                  class="tip"/>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint name="index_distal_coupling"
+           joint1="right_index_joint_4" joint2="right_index_joint_3"
+           polycoef="0 1 0 0 0"/>
+    <joint name="middle_distal_coupling"
+           joint1="right_middle_joint_4" joint2="right_middle_joint_3"
+           polycoef="0 1 0 0 0"/>
+    <joint name="ring_distal_coupling"
+           joint1="right_ring_joint_4" joint2="right_ring_joint_3"
+           polycoef="0 1 0 0 0"/>
+    <joint name="little_distal_coupling"
+           joint1="right_little_joint_4" joint2="right_little_joint_3"
+           polycoef="0 1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <position name="arm_a1" joint="arm_j1" ctrlrange="-3.106 3.106"
+              class="arm_joint"/>
+    <position name="arm_a2" joint="arm_j2" ctrlrange="-2.2689 2.2689"
+              class="arm_joint"/>
+    <position name="arm_a3" joint="arm_j3" ctrlrange="-2.356 2.356"
+              class="arm_joint"/>
+    <position name="arm_a4" joint="arm_j4" ctrlrange="-3.106 3.106"
+              class="arm_joint"/>
+    <position name="arm_a5" joint="arm_j5" ctrlrange="-2.234 2.234"
+              class="arm_joint"/>
+    <position name="arm_a6" joint="arm_j6" ctrlrange="-6.28 6.28"
+              class="arm_joint"/>
+
+    <position name="thumb_a1" joint="right_thumb_joint_1"
+              ctrlrange="-0.6981 0.6981"
+              class="finger"/>
+    <position name="thumb_a2" joint="right_thumb_joint_2"
+              ctrlrange="-1.0472 1.5708"
+              class="finger"/>
+    <position name="thumb_a3" joint="right_thumb_joint_3"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+    <position name="thumb_a4" joint="right_thumb_joint_4"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+    <position name="index_a1" joint="right_index_joint_1"
+              ctrlrange="-0.6981 0.3491"
+              class="finger"/>
+    <position name="index_a2" joint="right_index_joint_2"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+    <position name="index_a3" joint="right_index_joint_3"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+    <position name="middle_a1" joint="right_middle_joint_1"
+              ctrlrange="-0.5236 0.5236"
+              class="finger"/>
+    <position name="middle_a2" joint="right_middle_joint_2"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+    <position name="middle_a3" joint="right_middle_joint_3"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+    <position name="ring_a1" joint="right_ring_joint_1"
+              ctrlrange="-0.3491 0.6109"
+              class="finger"/>
+    <position name="ring_a2" joint="right_ring_joint_2"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+    <position name="ring_a3" joint="right_ring_joint_3"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+    <position name="little_a1" joint="right_little_joint_1"
+              ctrlrange="0 0.6981"
+              class="finger"/>
+    <position name="little_a2" joint="right_little_joint_2"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+    <position name="little_a3" joint="right_little_joint_3"
+              ctrlrange="0 1.5708"
+              class="finger"/>
+  </actuator>
+
+  <sensor>
+    <touch name="tactile_thumb" site="thumb_touch_site"/>
+    <touch name="tactile_index" site="index_touch_site"/>
+    <touch name="tactile_middle" site="middle_touch_site"/>
+    <touch name="tactile_ring" site="ring_touch_site"/>
+    <touch name="tactile_little" site="little_touch_site"/>
+  </sensor>
+</mujoco>

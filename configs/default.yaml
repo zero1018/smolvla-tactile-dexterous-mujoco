@@ -1,0 +1,38 @@
+environment:
+  scene: rm65_b_gaia20_right.xml
+  control_hz: 20
+  physics_hz: 500
+  image_size: [256, 256]
+  max_episode_steps: 240
+  task: "pick up the red object with the dexterous hand"
+  object_position: [0.49, 0.0, 0.375]
+  object_xy_jitter: [0.055, 0.08]
+  tactile_force_limit_n: 12.0
+  seed: 42
+
+collector:
+  episodes: 50
+  format: lerobot
+  repo_id: local/dexvla_visual_tactile_pick
+  use_videos: true
+  reject_failed: false
+
+expert:
+  approach_height_m: 0.13
+  grasp_height_m: 0.055
+  lift_height_m: 0.18
+  position_tolerance_m: 0.025
+  orientation_tolerance_rad: 0.12
+  clearance_pitch_rad: 0.0
+  approach_pitch_rad: -0.25
+  grasp_pitch_rad: -0.45
+  lift_pitch_rad: -0.15
+  tactile_close_threshold_n: 0.35
+  max_fingertip_force_n: 8.0
+
+domain_randomization:
+  enabled: true
+  object_mass_range_kg: [0.06, 0.22]
+  friction_range: [0.7, 1.4]
+  light_position_jitter_m: 0.15
+  camera_position_jitter_m: 0.01

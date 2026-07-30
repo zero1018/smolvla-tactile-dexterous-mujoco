@@ -1,0 +1,14 @@
+asset: Stellarobot Gaia Hand 20 right
+source_repository: https://github.com/StellaRobot-Inc/hand_description
+pinned_commit: 5a1266b36fe03f26c95986c5d6efac5a9c7ca0e8
+upstream_path: gaiahand20_right
+license: MIT
+copyright: Copyright (c) 2026 YounG-Z416
+integrated:
+  - official visual STL meshes
+  - official 20-joint origins, axes, and limits
+  - official mimic relation for the four non-thumb distal joints
+approximated:
+  - collision primitives
+  - rounded-small inertias are replaced by stable MuJoCo geom inertia
+  - actuator gains, damping, armature, and friction

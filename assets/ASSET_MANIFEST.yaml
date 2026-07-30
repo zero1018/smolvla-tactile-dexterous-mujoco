@@ -1,0 +1,78 @@
+schema_version: 1
+assets:
+  - id: rm65_b_gaiahand20_right
+    path: src/dexvla_mujoco/assets/mjcf/rm65_b_gaia20_right.xml
+    source: combined_vendor_assets
+    redistributable: true
+    units: m_kg_s
+    components:
+      - name: RealMan RM65-B
+        source: https://github.com/RealManRobot/rm_models
+        pinned_commit: bdb12ca3db532cb677ae33fa94795ac9c1b01f98
+        upstream_path: RM65/urdf/RM65-B
+        license: Apache-2.0
+        integrated: official_meshes_kinematics_limits_mass
+      - name: Stellarobot Gaia Hand 20 right
+        source: https://github.com/StellaRobot-Inc/hand_description
+        pinned_commit: 5a1266b36fe03f26c95986c5d6efac5a9c7ca0e8
+        upstream_path: gaiahand20_right
+        license: MIT
+        integrated: official_meshes_20_joint_kinematics_limits_mimic
+    note: >
+      Default embodiment. Vendor visual meshes and kinematic frames are used.
+      Collision primitives, contact parameters, actuator gains, and damping
+      are simulation approximations. The public URDF frames are mounted
+      co-planarly at RM65 J6 and the Gaia base; physical adapter thickness and
+      hole geometry still require hardware calibration before sim2real.
+
+  - id: proxy_rm65_gaia20
+    path: src/dexvla_mujoco/assets/mjcf/proxy_rm65_gaia20.xml
+    source: generated_in_project
+    license: MIT
+    redistributable: true
+    geometry: MuJoCo primitives only
+    units: m_kg_s
+    note: >
+      Legacy primitive-only fallback retained for debugging. It is not the
+      default model and must not be used as vendor-accurate dynamics.
+
+  - id: desktop_graspnet_baseline
+    external_path: ~/Desktop/GraspNet/VLM_Grasp_Interactive/graspnet-baseline
+    source: https://github.com/graspnet/graspnet-baseline
+    license: research_only_custom
+    redistributable: false
+    integration: optional_runtime_adapter
+    note: >
+      Do not vendor or redistribute. The local license restricts use to
+      academic/non-profit internal research and restricts copying/transfer.
+
+  - id: desktop_graspnet_checkpoint
+    external_path: ~/Desktop/GraspNet/VLM_Grasp_Interactive/logs/log_rs/checkpoint-rs.tar
+    license: follow_GraspNet_terms
+    redistributable: false
+    integration: optional_runtime_adapter
+
+  - id: hug_code
+    source: https://github.com/kevinywu/hug
+    pinned_commit: 10434adc52bee9551b7f9a2598293c4568e6e59c
+    license: MIT
+    redistributable: link_only
+    integration: external_environment
+
+  - id: hug_weights
+    source: hf://kevinywu/hug/hug_full.safetensors
+    license: see_model_card
+    redistributable: false
+    integration: user_download
+
+  - id: mano
+    source: https://mano.is.tue.mpg.de/
+    license: registration_required_custom
+    redistributable: false
+    integration: user_download
+
+excluded_desktop_assets:
+  - Apple.STL
+  - Banana.STL
+  - sigmund_table.stl
+reason: No clear local license was found; these files are not copied.

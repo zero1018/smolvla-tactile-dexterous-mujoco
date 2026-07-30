@@ -1,0 +1,11 @@
+# Direct dependencies verified for the Ubuntu 24.04 / Python 3.12 handoff.
+# Transitive CUDA packages remain under LeRobot/PyTorch's compatibility metadata.
+gymnasium==1.1.1
+mujoco==3.2.7
+numpy==2.2.6
+PyYAML==6.0.3
+scipy==1.15.3
+opencv-python-headless==4.11.0.86
+pytest==8.3.4
+ruff==0.16.0
+lerobot==0.6.0

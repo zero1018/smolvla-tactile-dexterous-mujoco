@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dexvla-mujoco"
+version = "0.1.0"
+description = "Sim-first visual-tactile dexterous manipulation pipeline for MuJoCo and SmolVLA."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "MIT"
+dependencies = [
+  "gymnasium>=0.29,<2",
+  "mujoco>=3.1,<4",
+  "numpy>=1.26,<3",
+  "PyYAML>=6,<7",
+  "scipy>=1.11,<2",
+]
+
+[project.optional-dependencies]
+vision = ["opencv-python-headless>=4.8,<5"]
+train = ["lerobot[smolvla,training]==0.6.0"]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
+
+[project.urls]
+Repository = "https://github.com/zero1018/smolvla-tactile-dexterous-mujoco"
+Documentation = "https://github.com/zero1018/smolvla-tactile-dexterous-mujoco/tree/main/docs"
+
+[project.scripts]
+dexvla = "dexvla_mujoco.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dexvla_mujoco = [
+  "assets/mjcf/*.xml",
+  "assets/vendor/realman_rm65_b/*.txt",
+  "assets/vendor/realman_rm65_b/*.yaml",
+  "assets/vendor/realman_rm65_b/meshes/*.STL",
+  "assets/vendor/stellarobot_gaiahand20_right/*.txt",
+  "assets/vendor/stellarobot_gaiahand20_right/*.yaml",
+  "assets/vendor/stellarobot_gaiahand20_right/meshes/*.STL",
+  "configs/*.yaml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
